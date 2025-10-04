@@ -1,0 +1,28 @@
+{
+  "cardholderName": { "type": "text", "caption": "Cardholder name", "size": "G" },
+  "cardNumber": { "type": "text", "caption": "Card number", "size": "G" },
+  "cardType": {
+    "type": "list",
+    "caption": "Card type",
+    "size": "P",
+    "options": [
+      { "key": "visa", "caption": "Visa" },
+      { "key": "mastercard", "caption": "Mastercard" },
+      { "key": "amex", "caption": "American Express" }
+    ]
+  },
+  "expiry": { "type": "text", "caption": "Expiry (MM/YY)", "size": "P" },
+  "cvv": { "type": "integer", "caption": "CVV", "size": "P" },
+  "billingAddress": { "type": "text", "caption": "Billing address", "size": "G" },
+  "country": {
+    "type": "list",
+    "caption": "Country",
+    "size": "M",
+    "options": [
+      { "key": "us", "caption": "United States" },
+      { "key": "ca", "caption": "Canada" },
+      { "key": "gb", "caption": "United Kingdom" },
+      { "key": "au", "caption": "Australia" }
+    ]
+  }
+}

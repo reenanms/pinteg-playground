@@ -1,38 +1,109 @@
-.App {
-  text-align: center;
+:root{
+  --bg:#f3f6fb;
+  --panel:#ffffff;
+  --accent:#007acc;
+  --muted:#6b7280;
+  --success:#10b981;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 18px rgba(32,33,36,0.07);
+  --radius: 10px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Base app layout */
+.App{
+  height:100vh;
+  width:100vw;
+  background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.pane-content{
+  padding:20px;
+  height:100%;
+  box-sizing:border-box;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Make the controls pane scrollable when content grows */
+.pane-content.controls{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0; /* allow flex children to shrink so overflow works */
 }
 
-.App-link {
-  color: #61dafb;
+.controls{
+  overflow:auto;
+  padding-right:6px; /* room for scrollbar */
+  min-height:0; /* important for proper scrolling inside flex */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Controls column */
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:360px;
 }
+
+.controls h2,.controls h3{margin:0 0 8px 0}
+
+.types{
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+
+.types-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.types-list li{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:8px;background:#fbfdff;border:1px solid #eef2f7}
+.types-list li.selected{border-color:var(--accent);box-shadow:0 4px 10px rgba(0,122,204,0.06)}
+.types-list strong{margin-left:8px}
+.type-actions{display:flex;gap:8px}
+.type-actions button{background:transparent;border:1px solid #e6eef8;padding:6px 8px;border-radius:6px;cursor:pointer}
+.type-actions button:hover{background:#f3f6fb}
+
+.add-type{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.add-type input,.add-type textarea{border:1px solid #e6eef8;padding:8px;border-radius:6px;background:#fbfdff}
+
+/* avoid giant textareas forcing the pane to overflow the viewport; allow them to shrink */
+textarea{max-height:40vh}
+
+/* Schema editor */
+.schema-editor textarea{min-height:160px;border:1px solid #e6eef8;padding:12px;border-radius:8px;background:#0f172a00}
+.object-input textarea{min-height:100px;border:1px solid #e6eef8;padding:12px;border-radius:8px}
+
+.controls-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.controls-actions button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;box-shadow:0 6px 18px rgba(0,122,204,0.12)}
+.controls-actions button:nth-child(2){background:#111827}
+.controls-actions button:hover{transform:translateY(-1px)}
+
+.options label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+
+/* Visualization */
+.visualization{background:linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);border-left:1px solid #eef2f7;padding:24px}
+.visualization h2{margin-top:0}
+#pinteg{min-height:60vh;padding:12px;border-radius:8px;background:var(--glass);box-shadow:var(--shadow)}
+
+/* Inputs + textareas */
+/* input[type="text"],input,select,textarea{font-family:inherit;font-size:13px;color:#0f172a}
+input,select,textarea{width:100%;box-sizing:border-box}
+textarea{min-height:120px;padding:12px;border-radius:8px;border:1px solid #e6eef8}
+input[type="checkbox"]{width:auto} */
+
+.invalid{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(239,68,68,0.08)}
+.error{color:var(--danger);margin-top:6px}
+
+.muted{color:var(--muted)}
+
+/* Responsive: collapse controls above visualization on narrow screens */
+@media (max-width:900px){
+  .controls{min-width:unset}
+  .pane-content{padding:12px}
+  #pinteg{min-height:40vh}
+}
+
+/* Small utility */
+.btn-ghost{background:transparent;border:1px solid #e6eef8;padding:8px 10px;border-radius:8px;cursor:pointer}
+

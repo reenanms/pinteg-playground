@@ -1,0 +1,37 @@
+{
+  "name": { "type": "text", "caption": "Product name", "size": "G" },
+  "sku": { "type": "text", "caption": "SKU", "size": "M" },
+  "price": { "type": "double", "caption": "Price (USD)", "size": "P" },
+  "category": {
+    "type": "list",
+    "caption": "Category",
+    "size": "M",
+    "options": [
+      { "key": "electronics", "caption": "Electronics" },
+      { "key": "home", "caption": "Home & Kitchen" },
+      { "key": "fashion", "caption": "Fashion" },
+      { "key": "books", "caption": "Books" }
+    ]
+  },
+  "stock": { "type": "integer", "caption": "Stock quantity", "size": "P" },
+  "status": {
+    "type": "list",
+    "caption": "Status",
+    "size": "P",
+    "options": [
+      { "key": "active", "caption": "Active" },
+      { "key": "inactive", "caption": "Inactive" },
+      { "key": "discontinued", "caption": "Discontinued" }
+    ]
+  },
+  "tags": {
+    "type": "list",
+    "caption": "Tags",
+    "size": "G",
+    "options": [
+      { "key": "new", "caption": "New" },
+      { "key": "sale", "caption": "On sale" },
+      { "key": "featured", "caption": "Featured" }
+    ]
+  }
+}

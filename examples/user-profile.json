@@ -1,0 +1,29 @@
+{
+  "firstName": { "type": "text", "caption": "First name", "size": "M" },
+  "lastName": { "type": "text", "caption": "Last name", "size": "M" },
+  "email": { "type": "text", "caption": "Email address", "size": "G" },
+  "phone": { "type": "text", "caption": "Phone number", "size": "M" },
+  "birthDate": { "type": "text", "caption": "Birth date (YYYY-MM-DD)", "size": "P" },
+  "gender": {
+    "type": "list",
+    "caption": "Gender",
+    "size": "P",
+    "options": [
+      { "key": "female", "caption": "Female" },
+      { "key": "male", "caption": "Male" },
+      { "key": "other", "caption": "Other" },
+      { "key": "prefer_not", "caption": "Prefer not to say" }
+    ]
+  },
+  "role": {
+    "type": "list",
+    "caption": "Role",
+    "size": "M",
+    "options": [
+      { "key": "user", "caption": "User" },
+      { "key": "admin", "caption": "Administrator" },
+      { "key": "manager", "caption": "Manager" }
+    ]
+  },
+  "bio": { "type": "text", "caption": "Short bio", "size": "G" }
+}

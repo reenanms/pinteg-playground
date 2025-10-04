@@ -1,0 +1,35 @@
+{
+  "satisfaction": {
+    "type": "list",
+    "caption": "How satisfied are you with our product?",
+    "size": "M",
+    "options": [
+      { "key": "1", "caption": "1 - Very dissatisfied" },
+      { "key": "2", "caption": "2 - Dissatisfied" },
+      { "key": "3", "caption": "3 - Neutral" },
+      { "key": "4", "caption": "4 - Satisfied" },
+      { "key": "5", "caption": "5 - Very satisfied" }
+    ]
+  },
+  "recommend": {
+    "type": "list",
+    "caption": "Would you recommend us to a friend?",
+    "size": "P",
+    "options": [
+      { "key": "yes", "caption": "Yes" },
+      { "key": "no", "caption": "No" }
+    ]
+  },
+  "features": {
+    "type": "list",
+    "caption": "Which feature is most important to you?",
+    "size": "M",
+    "options": [
+      { "key": "performance", "caption": "Performance" },
+      { "key": "usability", "caption": "Usability" },
+      { "key": "price", "caption": "Price" },
+      { "key": "support", "caption": "Support" }
+    ]
+  },
+  "comments": { "type": "text", "caption": "Additional comments", "size": "G" }
+}
