@@ -39,3 +39,29 @@ Open http://localhost:3000 in your browser.
 - JSON editor/validator: `src/components/JsonValidator.tsx`
 
 If you want, I can add an examples picker to the UI or finish the TypeScript migration fully.
+
+## Deploying to Vercel
+
+This project is ready to deploy to Vercel as a static site (Create React App build output).
+
+1. Install the Vercel CLI (optional but useful):
+
+```pwsh
+npm i -g vercel
+```
+
+2. From the project root, run:
+
+```pwsh
+vercel login
+vercel
+```
+
+Follow the interactive prompts (choose the project name, team, etc.). Vercel will run `npm run build` and publish the `build/` directory.
+
+Alternatively, connect the GitHub repository in the Vercel dashboard and set the Framework Preset to `Create React App` (or leave autodetect). Set the build command to `npm run build` and the output directory to `build`.
+
+Notes:
+- If you downgraded TypeScript to match CRA's supported version (4.9.x), ensure the change is committed to `package.json` before deploying.
+- The `vercel.json` file in the repo configures the static build output and a fallback route to `index.html` for SPA routing.
+

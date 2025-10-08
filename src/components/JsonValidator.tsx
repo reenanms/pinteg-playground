@@ -49,12 +49,8 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
         return;
       }
       
-      
       const validate = ajv.compile(schema as object);
-      console.log("runValidate().validate=", validate);
-
       const valid = validate(parsed);
-      console.log("runValidate().valid=", valid);
       if (valid) {
         setErrors([]);
         return;
@@ -62,8 +58,6 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
       
       setErrors(validate.errors || []);
     } catch (err: any) {
-      // JSON parse error -> set as a single error with message
-      console.error("runValidate().error=", err);
       setErrors([{ message: err.message || 'Invalid JSON', keyword: 'parse' }]);
     }
   };
@@ -75,29 +69,29 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
     if (autoValidate) runValidate(v);
   };
 
-  const jumpToError = (err: any) => {
-    if (!editorRef.current) return;
-    const editor = editorRef.current;
-    // try to map AJV instancePath (JSON Pointer) to a rough search in the text
-    if (err.instancePath) {
-      const pointer = err.instancePath.replace(/\//g, '');
-      if (pointer) {
-        const model = editor.getModel();
-        const matches = model.findMatches('"' + pointer + '"', false, false, false, null, true);
-        if (matches && matches.length) {
-          const range = matches[0].range;
-          editor.revealRangeInCenter(range);
-          editor.setPosition({ lineNumber: range.startLineNumber, column: range.startColumn + 1 });
-          editor.focus();
-          return;
-        }
-      }
-    }
-    // fallback: reveal top
-    editor.revealLine(1);
-    editor.setPosition({ lineNumber: 1, column: 1 });
-    editor.focus();
-  };
+  // const jumpToError = (err: any) => {
+  //   if (!editorRef.current) return;
+  //   const editor = editorRef.current;
+  //   // try to map AJV instancePath (JSON Pointer) to a rough search in the text
+  //   if (err.instancePath) {
+  //     const pointer = err.instancePath.replace(/\//g, '');
+  //     if (pointer) {
+  //       const model = editor.getModel();
+  //       const matches = model.findMatches('"' + pointer + '"', false, false, false, null, true);
+  //       if (matches && matches.length) {
+  //         const range = matches[0].range;
+  //         editor.revealRangeInCenter(range);
+  //         editor.setPosition({ lineNumber: range.startLineNumber, column: range.startColumn + 1 });
+  //         editor.focus();
+  //         return;
+  //       }
+  //     }
+  //   }
+  //   // fallback: reveal top
+  //   editor.revealLine(1);
+  //   editor.setPosition({ lineNumber: 1, column: 1 });
+  //   editor.focus();
+  // };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>

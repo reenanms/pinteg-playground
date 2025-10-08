@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Allotment } from 'allotment';
 import 'allotment/dist/style.css';
 import PintegViewer from './components/PintegViewer';

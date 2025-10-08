@@ -19,7 +19,6 @@ const PintegViewer: React.FC<Props> = ({ schema, readonly = false, inputObject =
   };
 
   useEffect(() => {
-    console.log("PintegViewer.useEffect() schema=", schema, " readonly=", readonly, " inputObject=", inputObject);
     clearContainer();
     
     try {
