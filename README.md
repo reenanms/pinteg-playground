@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# pinteg-playground
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository is a small playground for the `pinteg` project — an interactive UI to build, preview and experiment with pinteg JSON schemas and example objects.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Edit JSON schemas with a rich Monaco JSON editor (with schema-aware diagnostics).
+- Edit example objects and populate the rendered pinteg form.
+- Keep a list of named schema "types" and reuse them across experiments.
+- A right-hand preview (the pinteg viewer) renders forms from the schema and can apply an input object and readonly mode.
+- A handful of example schema/object files are available under the `examples/` folder.
 
-### `npm start`
+## Quick start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Install dependencies:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```pwsh
+npm install
+```
 
-### `npm test`
+2. Run the dev server:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```pwsh
+npm run start
+```
 
-### `npm run build`
+Open http://localhost:3000 in your browser.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Notes
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- This project was incrementally migrated to TypeScript. If you see TypeScript peer warnings from CRA/react-scripts, consider using a CRA-supported TypeScript version (eg. 4.9.x) for a warning-free developer experience.
+- There are known transitive vulnerability warnings from some development dependencies. They do not block local development but should be addressed before production use.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Where to look
 
-### `npm run eject`
+- Examples: `examples/`
+- Main UI: `src/App.tsx`
+- Pinteg preview component: `src/components/PintegViewer.tsx`
+- JSON editor/validator: `src/components/JsonValidator.tsx`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you want, I can add an examples picker to the UI or finish the TypeScript migration fully.
