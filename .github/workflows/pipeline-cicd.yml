@@ -7,19 +7,19 @@ on:
 
 jobs:
   build:
-    uses: ./.github/workflows/stages/build.yml
+    uses: ./.github/workflows/build.yml
     with:
       node-version: 24.x
 
   test:
     needs: build
-    uses: ./.github/workflows/stages/test.yml
+    uses: ./.github/workflows/test.yml
     with:
       node-version: 24.x
 
   publish:
     needs: test
-    uses: ./.github/workflows/stages/publish.yml
+    uses: ./.github/workflows/publish.yml
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     with:

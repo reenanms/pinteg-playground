@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x, 22.x, 24.x]
-    uses: ./.github/workflows/stages/build.yml
+    uses: ./.github/workflows/build.yml
     with:
       node-version: ${{ matrix.node-version }}
 
@@ -20,7 +20,7 @@ jobs:
     strategy:
       matrix:
         node-version: [20.x, 22.x, 24.x]
-    uses: ./.github/workflows/stages/test.yml
+    uses: ./.github/workflows/test.yml
     with:
       node-version: ${{ matrix.node-version }}
     
