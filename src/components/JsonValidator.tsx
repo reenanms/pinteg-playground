@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import Editor, { OnMount } from '@monaco-editor/react';
 import Ajv from 'ajv';
 
@@ -8,7 +8,6 @@ type Props = {
   height?: string;
   onChange?: (jsonText: string) => void;
   autoValidate?: boolean;
-  // when externalKey changes, reset the editor contents to initialJson
   externalKey?: string | number;
 };
 
@@ -19,7 +18,28 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
   const [text, setText] = useState<string>(initialJson);
   const [errors, setErrors] = useState<any[]>([]);
 
-  // if initialJson changes from parent (like loading a sample), update the editor
+  const runValidate = useCallback((value?: string) => {
+    try {
+      const text = value || '';
+      const parsed = JSON.parse(text);
+      if (!schema) {
+        setErrors([]);
+        return;
+      }
+      
+      const validate = ajv.compile(schema as object);
+      const valid = validate(parsed);
+      if (valid) {
+        setErrors([]);
+        return;
+      }
+      
+      setErrors(validate.errors || []);
+    } catch (err: any) {
+      setErrors([{ message: err.message || 'Invalid JSON', keyword: 'parse' }]);
+    }
+  }, [ schema ]);
+
   const initialJsonRef = useRef(initialJson);
   useEffect(() => {
     if (initialJson !== initialJsonRef.current) {
@@ -32,11 +52,10 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
           const model = editorRef.current.getModel();
           if (model) model.setValue(initialJson);
         } catch (e) {
-          // ignore
         }
       }
     }
-  }, [initialJson]);
+  }, [ initialJson, autoValidate, onChange, runValidate ]);
 
   const handleMount: OnMount = (editor, monaco) => {
     try {
@@ -61,58 +80,12 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
     }
   };
 
-  const runValidate = (value?: string) => {
-    try {
-      const text = value || '';
-      const parsed = JSON.parse(text);
-      if (!schema) {
-        setErrors([]);
-        return;
-      }
-      
-      const validate = ajv.compile(schema as object);
-      const valid = validate(parsed);
-      if (valid) {
-        setErrors([]);
-        return;
-      }
-      
-      setErrors(validate.errors || []);
-    } catch (err: any) {
-      setErrors([{ message: err.message || 'Invalid JSON', keyword: 'parse' }]);
-    }
-  };
-
   const handleChange = (value?: string) => {
     const v = value || '';
     setText(v);
     if (onChange) onChange(v);
     if (autoValidate) runValidate(v);
   };
-
-  // const jumpToError = (err: any) => {
-  //   if (!editorRef.current) return;
-  //   const editor = editorRef.current;
-  //   // try to map AJV instancePath (JSON Pointer) to a rough search in the text
-  //   if (err.instancePath) {
-  //     const pointer = err.instancePath.replace(/\//g, '');
-  //     if (pointer) {
-  //       const model = editor.getModel();
-  //       const matches = model.findMatches('"' + pointer + '"', false, false, false, null, true);
-  //       if (matches && matches.length) {
-  //         const range = matches[0].range;
-  //         editor.revealRangeInCenter(range);
-  //         editor.setPosition({ lineNumber: range.startLineNumber, column: range.startColumn + 1 });
-  //         editor.focus();
-  //         return;
-  //       }
-  //     }
-  //   }
-  //   // fallback: reveal top
-  //   editor.revealLine(1);
-  //   editor.setPosition({ lineNumber: 1, column: 1 });
-  //   editor.focus();
-  // };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -150,9 +123,6 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
         {errorMessage}
         {instancePathInfos}
         {pathInfos}
-        {/* <div style={{ marginTop: 6 }}>
-          <button onClick={() => jumpToError(err)}>Jump to</button>
-        </div> */}
       </div>
     );
   }

@@ -86,11 +86,6 @@ textarea{max-height:40vh}
 .visualization h2{margin-top:0}
 #pinteg{min-height:60vh;padding:12px;border-radius:8px;background:var(--glass);box-shadow:var(--shadow)}
 
-/* Inputs + textareas */
-/* input[type="text"],input,select,textarea{font-family:inherit;font-size:13px;color:#0f172a}
-input,select,textarea{width:100%;box-sizing:border-box}
-textarea{min-height:120px;padding:12px;border-radius:8px;border:1px solid #e6eef8}
-input[type="checkbox"]{width:auto} */
 
 .invalid{border-color:var(--danger)!important;box-shadow:0 0 0 3px rgba(239,68,68,0.08)}
 .error{color:var(--danger);margin-top:6px}
