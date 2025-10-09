@@ -1,0 +1,17 @@
+
+> pinteg-playground@0.1.0 build
+> react-scripts build
+
+Creating an optimized production build...
+Failed to compile.
+
+TS2304: Cannot find name 'examples'.
+  [0m [90m 34 |[39m                 [33m<[39m[33mselect[39m value[33m=[39m{selectedExample} onChange[33m=[39m{(e) [33m=>[39m setSelectedExample(e[33m.[39mtarget[33m.[39mvalue)} style[33m=[39m{{ flex[33m:[39m [32m'1 1 auto'[39m }}[33m>[39m
+   [90m 35 |[39m                   [33m<[39m[33moption[39m value[33m=[39m[32m""[39m[33m>[39m[33m--[39m choose an example [33m--[39m[33m<[39m[33m/[39m[33moption[39m[33m>[39m
+  [31m[1m>[22m[39m[90m 36 |[39m                   {examples[33m.[39mmap((ex) [33m=>[39m (
+   [90m    |[39m                    [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 37 |[39m                     [33m<[39m[33moption[39m key[33m=[39m{ex[33m.[39mfile} value[33m=[39m{ex[33m.[39mfile}[33m>[39m{ex[33m.[39mtitle}[33m<[39m[33m/[39m[33moption[39m[33m>[39m
+   [90m 38 |[39m                   ))}
+   [90m 39 |[39m                 [33m<[39m[33m/[39m[33mselect[39m[33m>[39m[0m
+
+

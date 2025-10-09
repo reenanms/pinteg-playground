@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Editor, { OnMount } from '@monaco-editor/react';
 import Ajv from 'ajv';
 
@@ -8,6 +8,8 @@ type Props = {
   height?: string;
   onChange?: (jsonText: string) => void;
   autoValidate?: boolean;
+  // when externalKey changes, reset the editor contents to initialJson
+  externalKey?: string | number;
 };
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -16,6 +18,25 @@ export default function JsonValidator({ initialJson = '{}', schema = null, heigh
   const editorRef = useRef<any | null>(null);
   const [text, setText] = useState<string>(initialJson);
   const [errors, setErrors] = useState<any[]>([]);
+
+  // if initialJson changes from parent (like loading a sample), update the editor
+  const initialJsonRef = useRef(initialJson);
+  useEffect(() => {
+    if (initialJson !== initialJsonRef.current) {
+      setText(initialJson);
+      initialJsonRef.current = initialJson;
+      if (onChange) onChange(initialJson);
+      if (autoValidate) runValidate(initialJson);
+      if (editorRef.current) {
+        try {
+          const model = editorRef.current.getModel();
+          if (model) model.setValue(initialJson);
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+  }, [initialJson]);
 
   const handleMount: OnMount = (editor, monaco) => {
     try {

@@ -1,0 +1,43 @@
+
+> pinteg-playground@0.1.0 start
+> react-scripts start
+
+(node:88468) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:88468) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Compiled successfully!
+
+You can now view pinteg-playground in the browser.
+
+  Local:            http://localhost:3000
+  On Your Network:  http://192.168.2.15:3000
+
+Note that the development build is not optimized.
+To create a production build, use npm run build.
+
+webpack compiled [1m[32msuccessfully[39m[22m
+No issues found.
+Compiling...
+Compiled successfully!
+webpack compiled [1m[32msuccessfully[39m[22m
+No issues found.
+Failed to compile.
+
+Module not found: Error: Can't resolve './examplesList' in 'C:\Users\reena\Desktop\repo\pinteg-playground\src'
+[1m[31mERROR[39m[22m in [1m./src/App.tsx[39m[22m [1m[32m11:0-42[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './examplesList' in 'C:\Users\reena\Desktop\repo\pinteg-playground\src'[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m
+ERROR in src/App.tsx:7:26
+TS2307: Cannot find module './examplesList' or its corresponding type declarations.
+     5 | import './App.css';
+     6 | import JsonValidator from './components/JsonValidator';
+  >  7 | import examplesList from './examplesList';
+       |                          ^^^^^^^^^^^^^^^^
+     8 |
+     9 | const App: React.FC = () => {
+    10 |   const [schemaEditor, setSchemaEditor] = useState<string>('');
+
+^C
