@@ -1,5 +1,8 @@
 name: CI/CD Pipeline - release/* branches
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [ "release/*" ]
