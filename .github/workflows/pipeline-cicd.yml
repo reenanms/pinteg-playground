@@ -11,6 +11,15 @@ jobs:
     with:
       node-version: 24.x
 
+  verify:
+    needs: build
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x, 24.x]
+    uses: ./.github/workflows/verify.yml
+    with:
+      node-version: ${{ matrix.node-version }}
+
   test:
     needs: build
     uses: ./.github/workflows/test.yml
