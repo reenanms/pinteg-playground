@@ -1,6 +1,6 @@
 {
   "name": "pinteg-playground",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
@@ -14,14 +14,14 @@
   },
   "scripts": {
     "start": "react-scripts start",
-  "build": "react-scripts build",
-  "type-check": "tsc --noEmit",
-  "lint": "npx eslint \"src/**/*.{js,jsx,ts,tsx}\" --max-warnings=0",
-  "test:dev": "react-scripts test",
-  "test": "react-scripts test --watchAll=false --silent --passWithNoTests",
-  "verify": "npm run type-check && npm run lint && npm run test:ci && npm run build",
+    "build": "react-scripts build",
+    "type-check": "tsc --noEmit",
+    "lint": "npx eslint \"src/**/*.{js,jsx,ts,tsx}\" --max-warnings=0",
+    "test:dev": "react-scripts test",
+    "test": "react-scripts test --watchAll=false --silent --passWithNoTests",
+    "verify": "npm run type-check && npm run lint && npm run test:ci && npm run build",
     "eject": "react-scripts eject",
-  "publish": "npm run verify && vercel --prod --token YOUR_TOKEN --yes"
+    "publish": "npm run verify && vercel --prod --token YOUR_TOKEN --yes"
   },
   "devDependencies": {
     "@types/react": "^18.2.23",
